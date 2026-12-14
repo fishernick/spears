@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "spearsuite",
+	"version": "${version}",
+	"name": "Spear Suite",
+	"description": "Lunge Stats, Opponent Stats, Spear Elytra Rank and Arena View in one client mod, made for Spear Elytra on Minemen Club. Tracks attribute-swap lunges, adds opponents' spearelytra.club tier, wins and best streak to the match message (with gamemode auto-detection), and hides everything outside the arena border. Settings: /spearsuite, Right Shift, or Mod Menu.",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.spearsuite.SpearSuite"
+		],
+		"modmenu": [
+			"dev.spearsuite.compat.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"spearsuite.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft_dependency}",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"breaks": {
+		"lungestats": "*",
+		"arenaview": "*",
+		"request": "*",
+		"spearrank": "*"
+	}
+}

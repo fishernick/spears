@@ -1,0 +1,64 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+def mc = (project.findProperty('mc') ?: '26.3').toString()
+def mcFile = file("versions/${mc}.properties")
+if (!mcFile.exists()) {
+	throw new GradleException("No versions/${mc}.properties; supported: " + file('versions').list().collect { it - '.properties' }.sort().join(', '))
+}
+def mcProps = new Properties()
+mcFile.withInputStream { mcProps.load(it) }
+
+version = "${project.mod_version}+${mc}"
+layout.buildDirectory = file("build/${mc}")
+
+base {
+	archivesName = project.archives_base_name
+}
+
+sourceSets {
+	main {
+		java.srcDir "src/compat/${mcProps.compat}/java"
+		java.srcDir "src/stubs/java"
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${mcProps.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${mcProps.fabric_api_version}"
+}
+
+processResources {
+	def props = [version: project.version.toString(), minecraft_dependency: mcProps.minecraft_dependency]
+	inputs.properties props
+
+	filesMatching("fabric.mod.json") {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	exclude 'com/terraformersmc/**'
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "spearsuite-gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}

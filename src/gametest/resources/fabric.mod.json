@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "spearsuite-gametest",
+	"version": "1.0.0",
+	"name": "Spear Suite Gametest",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"dev.spearsuite.gametest.SpearSuiteGameTest"
+		]
+	},
+	"depends": {
+		"spearsuite": "*"
+	}
+}
